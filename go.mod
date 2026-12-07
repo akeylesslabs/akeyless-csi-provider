@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/akeylesslabs/akeyless-go-cloud-id v0.3.5
-	github.com/akeylesslabs/akeyless-go/v4 v4.0.0
+	github.com/akeylesslabs/akeyless-go/v4 v4.3.0
 	github.com/stretchr/testify v1.11.1
 	google.golang.org/grpc v1.83.2
 	gopkg.in/yaml.v3 v3.0.1
