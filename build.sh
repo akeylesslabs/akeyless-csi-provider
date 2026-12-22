@@ -59,8 +59,8 @@ echo "Docker login Succeeded"
 
 # Push both the version tag and latest
 echo "Pushing $docker_repo/$image:$version"
-docker push "$docker_repo/$image:$version"
+docker push "$docker_repo/$image:$version" || exit $?
 echo "Pushing $docker_repo/$image:latest"
-docker push "$docker_repo/$image:latest"
+docker push "$docker_repo/$image:latest" || exit $?
 
 rm -rf dist/
