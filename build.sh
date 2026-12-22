@@ -48,14 +48,19 @@ GOOS=$os GOARCH=$arc CGO_ENABLED=0 go build \
 		-o dist/ \
 		.
 
-echo "Building $image:latest docker image"
-docker build --load --build-arg PRODUCT_VERSION="$version" --no-cache -t $image:latest .
-docker tag "$image":latest "$docker_repo/$image":"$version"
+echo "Building $image:$version and $image:latest docker images"
+docker build --load --build-arg PRODUCT_VERSION="$version" --no-cache \
+	-t "$docker_repo/$image:$version" \
+	-t "$docker_repo/$image:latest" \
+	.
 
 docker login
 echo "Docker login Succeeded"
 
-#Push image
-docker push "$docker_repo/$image"
+# Push both the version tag and latest
+echo "Pushing $docker_repo/$image:$version"
+docker push "$docker_repo/$image:$version"
+echo "Pushing $docker_repo/$image:latest"
+docker push "$docker_repo/$image:latest"
 
 rm -rf dist/
