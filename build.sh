@@ -17,7 +17,7 @@ EOF
 function handle_parameters() {
     version=""
     local_build=false
-    until [ -z "$1" ]; do
+    while [ "$#" -gt 0 ]; do
         case $1 in
         --version )
             if [ -z "${2:-}" ] || [[ "$2" == --* ]]; then
@@ -60,13 +60,13 @@ goVer="github.com/akeylesslabs/akeyless-csi-provider/internal/version.GoVersion=
 GOOS=$os GOARCH=$arc CGO_ENABLED=0 go build \
 		-ldflags "-w -s -X $versionVar -X $buildDateVar" \
 		-o dist/ \
-		.
+		. || exit $?
 
 echo "Building $image:$version and $image:latest docker images"
 docker build --load --build-arg PRODUCT_VERSION="$version" --no-cache \
 	-t "$docker_repo/$image:$version" \
 	-t "$docker_repo/$image:latest" \
-	.
+	. || exit $?
 
 if [ "$local_build" = true ]; then
 	echo "Local build only; skipping docker login and push"
